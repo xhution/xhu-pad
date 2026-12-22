@@ -3,75 +3,66 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Kodpad – delad editor</title>
+<title>xhu-pad – kodeditor</title>
 <style>
-:root{color-scheme:light;--bg:#fff;--fg:#000;--gut:#e4e4e4;--gutfg:#237893;--bar:#f0f0f0;--bd:#c8c8c8;--cur:#e8e8ff;--tab:#dcdcdc;--tabon:#fff;--acc:#0b6bcb;--fs:14px;--lh:21px;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#1f1f1f;--fg:#d4d4d4;--gut:#2b2b2b;--gutfg:#858585;--bar:#333;--bd:#454545;--cur:#2a2d3a;--tab:#2a2a2a;--tabon:#1f1f1f;--acc:#4da3ff}}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#1f1f1f;--fg:#d4d4d4;--gut:#2b2b2b;--gutfg:#858585;--bar:#333;--bd:#454545;--cur:#2a2d3a;--tab:#2a2a2a;--tabon:#1f1f1f;--acc:#4da3ff}
+:root{color-scheme:dark;--bg:#000;--card:#0c0c0c;--fg:#fff;--mut:#a3a3a3;--bd:#2b2b2b;--acc:#bffb04;--onacc:#000;--link:#bffb04;--sel:#1a1a1a;--fs:14px;--lh:21px;--tc:#8a8a8a;--ts:#ffd08a;--tn:#ff9d76;--tk:#bffb04;--tf:#fff;--tp:#8fd3ff;--tv:#8fd3ff}
+:root[data-theme="light"]{color-scheme:light;--bg:#fff;--card:#f6f6f6;--fg:#0a0a0a;--mut:#5c5c5c;--bd:#d4d4d4;--link:#3f5400;--sel:#ececec;--tc:#6b6b6b;--ts:#8a4b00;--tn:#a63a00;--tk:#3f5400;--tf:#0a0a0a;--tp:#00588a;--tv:#00588a}
+*{box-sizing:border-box}
 html,body{height:100%;margin:0}
-body{display:flex;flex-direction:column;background:var(--bg);color:var(--fg);font:13px system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden}
-#tools{display:flex;gap:4px;padding:4px 6px;background:var(--bar);border-bottom:1px solid var(--bd);overflow-x:auto;white-space:nowrap;flex:none;align-items:center}
-#tools b{margin-right:8px;font-size:12px;opacity:.7}
-button{font:inherit;color:inherit;background:transparent;border:1px solid transparent;border-radius:3px;padding:4px 9px;cursor:pointer}
-#tools button:hover{border-color:var(--bd);background:var(--bg)}
-#tabs{display:flex;background:var(--bar);border-bottom:1px solid var(--bd);overflow-x:auto;flex:none;min-height:30px}
-.tab{display:flex;align-items:center;gap:8px;padding:0 6px 0 12px;background:var(--tab);border-right:1px solid var(--bd);border-top:2px solid transparent;cursor:pointer;white-space:nowrap}
-.tab.on{background:var(--tabon);border-top-color:var(--acc)}
-.tab .x{padding:0 5px;border-radius:3px;opacity:.6}
-.tab .x:hover{opacity:1;background:var(--bd)}
-#ed{flex:1;display:flex;min-height:0;position:relative}
-#gut{overflow:hidden;background:var(--gut);color:var(--gutfg);text-align:right;flex:none;font:var(--fs)/var(--lh) ui-monospace,"Cascadia Code",Consolas,Menlo,monospace;border-right:1px solid var(--bd);width:4ch;box-sizing:content-box;padding-right:8px}
-#nums{margin:0;padding:6px 0 60px;font:inherit}
-#wrap{flex:1;position:relative;min-width:0;background:var(--bg)}
-#curline{position:absolute;left:0;right:0;height:var(--lh);background:var(--cur);pointer-events:none;top:6px}
-#ta{position:absolute;inset:0;width:100%;height:100%;box-sizing:border-box;margin:0;border:0;outline:0;resize:none;background:transparent;color:transparent;caret-color:var(--fg);padding:6px 10px;font:var(--fs)/var(--lh) ui-monospace,"Cascadia Code",Consolas,Menlo,monospace;white-space:pre;overflow:auto;tab-size:4}
-#empty{position:absolute;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;gap:12px;background:var(--bg);z-index:2;text-align:center;padding:20px}
-#empty button{background:var(--acc);color:#fff;padding:8px 16px}
-#hl{position:absolute;inset:0;margin:0;box-sizing:border-box;padding:6px 10px;font:var(--fs)/var(--lh) ui-monospace,"Cascadia Code",Consolas,Menlo,monospace;white-space:pre;overflow:hidden;pointer-events:none;color:var(--fg);tab-size:4}
-#hl .c{color:var(--tc);font-style:italic}#hl .s{color:var(--ts)}#hl .n{color:var(--tn)}#hl .k{color:var(--tk)}#hl .f{color:var(--tf)}#hl .p{color:var(--tp)}
-:root{--tc:#008000;--ts:#a31515;--tn:#098658;--tk:#0000ff;--tf:#795e26;--tp:#0451a5}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--tc:#6a9955;--ts:#ce9178;--tn:#b5cea8;--tk:#569cd6;--tf:#dcdcaa;--tp:#9cdcfe}}
-:root[data-theme="dark"]{--tc:#6a9955;--ts:#ce9178;--tn:#b5cea8;--tk:#569cd6;--tf:#dcdcaa;--tp:#9cdcfe}
-:root{--card:#f3f3f3;--tc:#6a737d;--ts:#22863a;--tn:#b36b00;--tk:#8250df;--tf:#24292f;--tp:#0969da;--tv:#6f42c1}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d0d0d;--card:#212121;--fg:#ececec;--bar:#171717;--bd:#2f2f2f;--tab:#171717;--tabon:#212121;--tc:#7d7d7d;--ts:#a8cc8c;--tn:#e5c07b;--tk:#c678dd;--tf:#ececec;--tp:#61afef;--tv:#c792ea}}
-:root[data-theme="dark"]{--bg:#0d0d0d;--card:#212121;--fg:#ececec;--bar:#171717;--bd:#2f2f2f;--tab:#171717;--tabon:#212121;--tc:#7d7d7d;--ts:#a8cc8c;--tn:#e5c07b;--tk:#c678dd;--tf:#ececec;--tp:#61afef;--tv:#c792ea}
-#hl .v{color:var(--tv)}#hl .c{font-style:normal}
-#ed{margin:8px 10px;border:1px solid var(--bd);border-radius:22px;background:var(--card);overflow:hidden;flex-direction:column}
-#gut,#curline,#sLang{display:none}
-#wrap{background:transparent}
-#ta,#hl{padding:8px 18px 18px}
-#empty{background:var(--card)}
-#cardhd{display:flex;justify-content:space-between;align-items:center;padding:10px 12px 0 18px;font-size:14px;flex:none}
-#cardhd button{padding:6px;line-height:0;opacity:.8}#cardhd button:hover{opacity:1}
-#st{display:flex;gap:16px;padding:3px 10px;background:var(--bar);border-top:1px solid var(--bd);font-size:12px;flex:none;overflow-x:auto;white-space:nowrap}
+body{height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--fg);font:15px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden;padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0)}
+button{font:inherit;color:inherit;background:transparent;border:1px solid transparent;border-radius:8px;padding:0 13px;min-height:42px;cursor:pointer;white-space:nowrap}
+button:focus-visible,.tab:focus-visible,input:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+#hd{display:flex;align-items:center;gap:12px;padding:10px 12px 8px;flex:none}
+#hd img{width:42px;height:42px;flex:none}#hd h1{margin:0 auto 0 0;font-size:22px;letter-spacing:-.02em}#hd h1 b{color:var(--link)}
+.pri{background:var(--acc);color:var(--onacc);font-weight:700}
+#tools{display:flex;gap:6px;padding:0 12px 10px;overflow-x:auto;flex:none;scrollbar-width:none}
+#tools button{border-color:var(--bd)}#tools button:hover{border-color:var(--link)}
+#tabs{display:flex;gap:4px;padding:0 12px;overflow-x:auto;flex:none;scrollbar-width:none}
+.tab{display:flex;align-items:center;padding-left:14px;border:1px solid var(--bd);border-bottom:0;border-radius:9px 9px 0 0;color:var(--mut);cursor:pointer;white-space:nowrap;flex:none}
+.tab.on{background:var(--card);color:var(--fg);box-shadow:inset 0 2px var(--link)}
+.tab button{padding:0;width:38px;min-height:40px;color:var(--mut);font-size:18px}.tab button:hover{color:var(--fg)}
+#ed{flex:1;display:flex;min-height:0;position:relative;background:var(--card);border-top:1px solid var(--bd)}
+#gut{overflow:hidden;color:var(--mut);opacity:.65;text-align:right;flex:none;width:4ch;box-sizing:content-box;padding:0 8px 0 6px;font:var(--fs)/var(--lh) ui-monospace,"Cascadia Code",Consolas,Menlo,monospace;user-select:none}
+#nums{margin:0;padding:10px 0 60px;font:inherit}
+#wrap{flex:1;position:relative;min-width:0}
+#curline{display:none}
+#ta,#hl{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:10px 12px 40px;font:var(--fs)/var(--lh) ui-monospace,"Cascadia Code",Consolas,Menlo,monospace;white-space:pre;tab-size:4;letter-spacing:0}
+#ta{border:0;outline:0;resize:none;background:transparent;color:transparent;caret-color:var(--link);overflow:auto}
+#ta::selection{background:rgba(191,251,4,.28)}
+#hl{overflow:hidden;pointer-events:none;color:var(--fg)}
+#hl .c{color:var(--tc)}#hl .s{color:var(--ts)}#hl .n{color:var(--tn)}#hl .k{color:var(--tk)}#hl .f{color:var(--tf)}#hl .p{color:var(--tp)}#hl .v{color:var(--tv)}
+#empty{position:absolute;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;gap:16px;background:var(--card);z-index:2;text-align:center;padding:20px}
+#st{display:flex;gap:16px;padding:7px 12px;border-top:1px solid var(--bd);color:var(--mut);font-size:13px;flex:none;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
 #st .sp{flex:1}
-#modal{position:fixed;inset:0;background:rgba(0,0,0,.4);display:none;align-items:center;justify-content:center;z-index:9}
-#modal div{background:var(--bg);border:1px solid var(--bd);border-radius:6px;padding:16px;width:min(320px,90vw);display:flex;flex-direction:column;gap:12px}
-#modal input{font:inherit;padding:6px;background:var(--bg);color:var(--fg);border:1px solid var(--bd);border-radius:3px}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;z-index:9;padding:16px}
+#modal>div{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:20px;width:min(400px,100%);display:flex;flex-direction:column;gap:16px}
+#modal input{font:inherit;font-size:16px;padding:11px;background:var(--bg);color:var(--fg);border:1px solid var(--bd);border-radius:8px;width:100%}
 #modal .r{display:flex;gap:8px;justify-content:flex-end}
-#modal .ok{background:var(--acc);color:#fff}
+body.drop #ed{outline:2px dashed var(--link);outline-offset:-8px}
 </style>
+<link rel="icon" href="logo.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-title" content="xhu-pad">
 </head>
 <body>
+<div id="hd"><img src="logo.png" width="42" height="42" alt=""><h1><b>xhu-</b>pad</h1><button id="bNew" class="pri">Ny fil</button></div>
 <div id="tools">
-  <b>KODPAD</b>
-  <button id="bNew">+ Ny fil</button>
+  <button id="bOpen">Öppna</button>
   <button id="bShare">Dela</button>
-  <button id="bRen">Byt namn</button>
+  <button id="bCopy">Kopiera allt</button>
   <button id="bDl">Ladda ner</button>
-  <button id="bMinus">A−</button>
-  <button id="bPlus">A+</button>
-  <button id="bTheme">Tema</button>
+  <button id="bRen">Byt namn</button>
+  <button id="bMinus" aria-label="Mindre text">A−</button>
+  <button id="bPlus" aria-label="Större text">A+</button>
+  <button id="bTheme">Ljust/mörkt</button>
+  <input id="fileIn" type="file" multiple hidden>
 </div>
 <div id="tabs"></div>
 <div id="ed">
-  <div id="cardhd"><span id="sLang2">Ren text</span><button id="bCopy" title="Kopiera allt"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="3"/><path d="M5 15V6a3 3 0 0 1 3-3h9"/></svg></button></div>
   <div id="gut"><pre id="nums">1</pre></div>
   <div id="wrap"><div id="curline"></div><pre id="hl" aria-hidden="true"></pre><textarea id="ta" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off"></textarea></div>
-  <div id="empty"><div>Inga filer än. Skapa en, eller öppna en länk från en vän.</div><button id="bFirst">Skapa första filen</button></div>
+  <div id="empty"><div>Inga filer än. Skapa en ny eller öppna en från din enhet.</div><button id="bFirst" class="pri">Skapa första filen</button></div>
 </div>
-<div id="st"><span id="sPos">Rad 1, Kol 1</span><span id="sLen"></span><span id="sLang"></span><span>UTF-8</span><span class="sp"></span><span id="sSync">Ansluter…</span></div>
-<div id="modal"><div><span id="mT"></span><input id="mI"><div class="r"><button id="mC">Avbryt</button><button id="mO" class="ok">OK</button></div></div></div>
+<div id="st"><span id="sPos">Rad 1, Kol 1</span><span id="sLen"></span><span id="sLang"></span><span class="sp"></span><span id="sSync">Ansluter…</span></div>
+<div id="modal"><div><span id="mT"></span><input id="mI"><div class="r"><button id="mC">Avbryt</button><button id="mO" class="pri">OK</button></div></div></div>
 <script>
 const $ = id => document.getElementById(id);
 const hl = $("hl"), ta = $("ta"), numsEl = $("nums"), gut = $("gut"), cl = $("curline"), tabsEl = $("tabs");
@@ -103,7 +94,7 @@ function updPos() {
   const p = ta.selectionStart, v = ta.value.slice(0, p), ln = v.split("\n").length, col = p - v.lastIndexOf("\n");
   const sel = ta.selectionEnd - p;
   $("sPos").textContent = "Rad " + ln + ", Kol " + col + (sel ? " (" + sel + " markerade)" : "");
-  cl.style.top = 6 + (ln - 1) * lh() - ta.scrollTop + "px";
+  
 }
 const lh = () => Math.round(fs * 1.5);
 function setFont(n) {
@@ -111,7 +102,7 @@ function setFont(n) {
   document.documentElement.style.setProperty("--fs", fs + "px");
   document.documentElement.style.setProperty("--lh", lh() + "px"); updPos();
 }
-ta.addEventListener("scroll", () => { hl.scrollTop = ta.scrollTop; hl.scrollLeft = ta.scrollLeft; numsEl.style.transform = "translateY(" + -ta.scrollTop + "px)"; updPos(); });
+ta.addEventListener("scroll", () => { hl.scrollTop = ta.scrollTop; hl.scrollLeft = ta.scrollLeft; numsEl.style.transform = "translateY(" + -ta.scrollTop + "px)"; });
 document.addEventListener("selectionchange", () => { if (document.activeElement === ta) updPos(); });
 ta.addEventListener("input", () => { updNums(); updPos(); markDirty(); });
 function ins(t) { ta.focus(); if (!document.execCommand("insertText", false, t)) ta.setRangeText(t, ta.selectionStart, ta.selectionEnd, "end"); }
@@ -137,6 +128,72 @@ ta.addEventListener("keydown", e => {
   }
 });
 
+/* ---------- local files (saved in this browser) ---------- */
+const LS = "xhupad-files", LSCUR = "xhupad-current", MAXFILE = 1500000;
+const newId = () => "p-" + Array.from(crypto.getRandomValues(new Uint8Array(8)), b => "abcdefghijklmnopqrstuvwxyz0123456789"[b % 36]).join("");
+function saveLocal() {
+  try { localStorage.setItem(LS, JSON.stringify(files)); localStorage.setItem(LSCUR, cur || ""); return true; }
+  catch (e) { setSync("Kunde inte spara – lagringen är full. Ladda ner filen."); return false; }
+}
+function loadLocal() {
+  try { const v = JSON.parse(localStorage.getItem(LS) || "[]"); return Array.isArray(v) ? v.filter(f => f && typeof f.id === "string" && typeof f.text === "string") : []; }
+  catch (e) { return []; }
+}
+function freeName(name) {
+  if (!files.some(f => f.name === name)) return name;
+  const i = name.lastIndexOf("."), base = i > 0 ? name.slice(0, i) : name, ext = i > 0 ? name.slice(i) : "";
+  let n = 2; while (files.some(f => f.name === base + "-" + n + ext)) n++;
+  return base + "-" + n + ext;
+}
+function showLocal() {
+  const f = files.find(x => x.id === cur) || files[files.length - 1]; cur = f ? f.id : null;
+  ta.value = f ? f.text : ""; ta.scrollTop = ta.scrollLeft = 0; dirty = false;
+  $("empty").style.display = f ? "none" : "flex"; renderTabs(); updNums(); updPos();
+  const on = tabsEl.querySelector(".on"); if (on) on.scrollIntoView({block: "nearest", inline: "nearest"});
+}
+function addLocal(name, text) {
+  const f = {id: newId(), name: freeName(name), text: text || "", added: Date.now()};
+  files.push(f); cur = f.id; showLocal(); if (saveLocal()) setSync("Sparad på enheten");
+}
+async function openFiles(list) {
+  if (db) { setSync("Öppna fungerar bara i den lokala versionen"); return; }
+  await flush();
+  for (const f of list) {
+    if (f.size > MAXFILE) { setSync(f.name + " är för stor (max 1,5 MB)"); continue; }
+    const t = await f.text(); if (t.includes("\0")) { setSync(f.name + " är ingen textfil"); continue; }
+    addLocal(f.name, t.replace(/\r\n?/g, "\n"));
+  }
+}
+/* A share link carries the text itself after #, which browsers never send to the server. */
+const b64 = b => { let s = ""; b.forEach(x => s += String.fromCharCode(x)); return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); };
+const unb64 = t => Uint8Array.from(atob(t.replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0));
+async function pack(o) {
+  const r = new Response(new Blob([JSON.stringify(o)]).stream().pipeThrough(new CompressionStream("deflate-raw")));
+  return b64(new Uint8Array(await r.arrayBuffer()));
+}
+async function unpack(t) {
+  const rd = new Blob([unb64(t)]).stream().pipeThrough(new DecompressionStream("deflate-raw")).getReader(), parts = []; let n = 0;
+  for (;;) { const {done, value} = await rd.read(); if (done) break; n += value.length; if (n > MAXFILE) { rd.cancel(); throw new Error("too big"); } parts.push(value); }
+  return JSON.parse(await new Blob(parts).text());
+}
+async function shareLocal() {
+  const f = files.find(x => x.id === cur); if (!f) return; await flush();
+  let url = ""; try { url = location.origin + location.pathname + "#fil=" + await pack({n: f.name, t: f.text}); } catch (e) {}
+  if (!url || url.length > 16000) { setSync("Filen är för stor för en länk – ladda ner och skicka den"); return; }
+  if (navigator.share && matchMedia("(pointer:coarse)").matches) { try { await navigator.share({title: f.name, url}); return; } catch (e) { if (e.name === "AbortError") return; } }
+  try { await navigator.clipboard.writeText(url); setSync("Länk kopierad. Den innehåller en kopia av filen."); } catch (e) { await ask("Kopiera länken", url, false, "Klar"); }
+}
+async function importShared() {
+  const m = /^#fil=([\w-]+)$/.exec(location.hash); if (!m) return false;
+  history.replaceState(null, "", location.pathname + location.search);
+  try {
+    const o = await unpack(m[1]); if (typeof o.t !== "string") throw new Error();
+    const name = String(o.n || "delad.txt").slice(0, 80);
+    if (await ask("Öppna den delade filen " + name + "?", "", true, "Öppna")) addLocal(name, o.t);
+  } catch (e) { setSync("Länken gick inte att öppna"); }
+  return true;
+}
+
 /* ---------- sync ---------- */
 let uid = null, unsub = null, watched = null, got = false, first = true, pending = null, texts = {};
 const BASE = "https://claude.ai/artifact/FRgZEDHptgQpnTkS1pN2h3#";
@@ -146,9 +203,10 @@ function setSync(t) { $("sSync").textContent = t; }
 function markDirty() { dirty = true; setSync("Redigerar…"); clearTimeout(timer); timer = setTimeout(flush, 350); }
 async function flush() {
   clearTimeout(timer); if (!dirty) return; dirty = false;
-  if (!db || !cur) { setSync("Lokalt läge – delas inte"); return; }
+  if (!cur) return;
+  if (!db) { const f = files.find(x => x.id === cur); if (f) { f.text = ta.value; if (saveLocal()) setSync("Sparad på enheten"); } return; }
   const id = cur, text = ta.value; setSync("Sparar…");
-  try { await db.doc("pads/" + id).update({text, updated: Date.now()}); texts[id] = text; if (!dirty) setSync("Synkad ✓"); }
+  try { await db.doc("pads/" + id).update({text, updated: Date.now()}); texts[id] = text; if (!dirty) setSync("Synkad"); }
   catch (e) { setSync("Kunde inte spara: " + (e.code || e.message)); }
 }
 function applyRemote(text) {
@@ -173,7 +231,7 @@ function watch(id) {
     if (!got) { got = true; if (!dirty) { ta.value = text; updNums(); updPos(); } } else applyRemote(text);
     const f = files.find(x => x.id === id);
     if (f && d.name && f.name !== d.name) mineDoc(id).update({name: d.name}).catch(() => {});
-    if (!dirty) setSync("Synkad ✓");
+    if (!dirty) setSync("Synkad");
   }, e => setSync("Fel: " + (e.code || e.message)));
 }
 function onMine(snap) {
@@ -192,49 +250,70 @@ function renderTabs() {
   files.forEach(f => {
     const t = document.createElement("div"); t.className = "tab" + (f.id === cur ? " on" : ""); t.dataset.id = f.id;
     const n = document.createElement("span"); n.textContent = f.name || "namnlös";
-    const x = document.createElement("span"); x.className = "x"; x.textContent = "×"; x.dataset.del = f.id;
+    const x = document.createElement("button"); x.textContent = "×"; x.setAttribute("aria-label", "Ta bort " + f.name); x.dataset.del = f.id;
     t.append(n, x); tabsEl.append(t);
   });
   const f = files.find(x => x.id === cur), ext = f && (f.name || "").split(".").pop().toLowerCase();
-  $("sLang").textContent = $("sLang2").textContent = LANG[ext] || "Ren text"; hlRender();
+  $("sLang").textContent = LANG[ext] || "Ren text"; hlRender();
 }
 async function select(id) {
-  if (id === cur) return; await flush(); cur = id; renderTabs(); watch(id); ta.focus();
+  if (id === cur) return; await flush(); cur = id; if (!db) { showLocal(); saveLocal(); return; } renderTabs(); watch(id); ta.focus();
 }
 tabsEl.addEventListener("click", async e => {
   const d = e.target.dataset.del;
+  if (d && !db) {
+    const f = files.find(x => x.id === d);
+    if (f && await ask("Ta bort " + f.name + "? Det går inte att ångra.", "", true, "Ta bort")) { await flush(); files = files.filter(x => x.id !== d); showLocal(); saveLocal(); }
+    return;
+  }
   if (d) { if (await ask("Ta bort från din lista? Vännerna behåller filen.", "", true, "Ta bort") && db && uid) mineDoc(d).delete().catch(() => {}); return; }
   const t = e.target.closest(".tab"); if (t) select(t.dataset.id);
 });
 tabsEl.addEventListener("dblclick", e => { if (e.target.closest(".tab")) rename(); });
 async function newFile() {
-  if (!db || !uid) { setSync("Logga in för att skapa delade filer"); return; }
   const name = await ask("Filnamn", "fil" + (files.length + 1) + ".js"); if (!name) return;
-  await flush(); const id = "p-" + (Math.random().toString(36) + "00000000").slice(2, 10);
+  await flush(); if (!db) { addLocal(name, ""); ta.focus(); return; } const id = "p-" + (Math.random().toString(36) + "00000000").slice(2, 10);
   pending = id; cur = id; watch(id);
   try { await db.doc("pads/" + id).set({name, text: "", created: Date.now()}); await mineDoc(id).set({name, added: Date.now()}); ta.focus(); }
   catch (e) { setSync("Kunde inte skapa: " + (e.code || e.message)); }
 }
 async function rename() {
-  const f = files.find(x => x.id === cur); if (!f || !db) return;
-  const name = await ask("Nytt namn", f.name); if (!name) return;
+  const f = files.find(x => x.id === cur); if (!f) return;
+  const name = await ask("Nytt namn", f.name); if (!name || name === f.name) return;
+  if (!db) { f.name = freeName(name); renderTabs(); if (saveLocal()) setSync("Sparad på enheten"); return; }
   db.doc("pads/" + cur).update({name}).catch(() => {}); mineDoc(cur).update({name}).catch(() => {});
 }
 async function share() {
-  if (!db || !cur) return;
+  if (!db) return shareLocal();
+  if (!cur) return;
   const v = await ask("Skicka länken till din vän – de som har den kan redigera filen live", BASE + cur, false, "Kopiera");
   if (v) { try { await navigator.clipboard.writeText(v); setSync("Länk kopierad"); } catch (e) {} }
 }
-$("bNew").onclick = $("bFirst").onclick = newFile; $("bRen").onclick = rename; $("bCopy").onclick = async () => { try { await navigator.clipboard.writeText(ta.value); setSync("Kopierad ✓"); } catch (e) { ta.select(); document.execCommand("copy"); } }; $("bShare").onclick = share;
+$("bNew").onclick = $("bFirst").onclick = newFile; $("bRen").onclick = rename; $("bCopy").onclick = async () => { try { await navigator.clipboard.writeText(ta.value); setSync("Kopierad"); } catch (e) { ta.select(); document.execCommand("copy"); } }; $("bShare").onclick = share;
 $("bPlus").onclick = () => setFont(fs + 1); $("bMinus").onclick = () => setFont(fs - 1);
 $("bTheme").onclick = () => {
-  const r = document.documentElement, dark = r.dataset.theme ? r.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  const r = document.documentElement, dark = r.dataset.theme !== "light";
   r.dataset.theme = dark ? "light" : "dark"; store("kp-th", r.dataset.theme);
 };
 $("bDl").onclick = async () => {
   const f = files.find(x => x.id === cur); if (!f) return;
+  if (!window.claude) {
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([ta.value], {type: "text/plain;charset=utf-8"}));
+    a.download = f.name || "fil.txt"; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 10000); setSync("Nedladdad"); return;
+  }
   try { const dl = await window.claude.use("downloads"); if (dl) await dl.save({filename: f.name || "fil.txt", data: ta.value}); } catch (e) {}
 };
+
+$("bOpen").onclick = () => $("fileIn").click();
+$("fileIn").onchange = async e => { await openFiles([...e.target.files]); e.target.value = ""; };
+addEventListener("dragover", e => { e.preventDefault(); document.body.classList.add("drop"); });
+addEventListener("dragleave", e => { if (!e.relatedTarget) document.body.classList.remove("drop"); });
+addEventListener("drop", e => { e.preventDefault(); document.body.classList.remove("drop"); if (e.dataTransfer.files.length) openFiles([...e.dataTransfer.files]); });
+addEventListener("pagehide", () => { if (!db) flush(); });
+document.addEventListener("visibilitychange", () => { if (document.hidden && !db) flush(); });
+// Another tab of the same browser changed the files: take over its version instead of overwriting it later.
+addEventListener("storage", e => { if (db || e.key !== LS || dirty) return; files = loadLocal(); showLocal(); });
+addEventListener("hashchange", () => { if (!db) importShared(); });
 
 /* ---------- syntax highlighting ---------- */
 const ESC = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
@@ -281,7 +360,7 @@ function hlRender() {
 /* ---------- start ---------- */
 (async function init() {
   const th = store("kp-th"); if (th) document.documentElement.dataset.theme = th;
-  setFont(parseInt(store("kp-fs")) || 14); updNums(); updPos();
+  setFont(parseInt(store("kp-fs")) || (matchMedia("(pointer:coarse)").matches ? 16 : 14)); updNums(); updPos();
   const to = setTimeout(offline, 10000);
   try { const c = window.claude; db = c ? await c.use("db") : null; const u = c ? await c.use("user") : null; uid = u ? await u.id() : null; } catch (e) { db = null; }
   clearTimeout(to);
@@ -289,8 +368,10 @@ function hlRender() {
   db.collection("data/users/" + uid + "/pads").onSnapshot(onMine, e => setSync("Fel: " + (e.code || e.message)));
 })();
 function offline() {
-  if (db) return; setSync("Lokalt läge – logga in för att dela");
-  if (!files.length) { files = [{id: "local", name: "lokal.txt"}]; cur = "local"; $("empty").style.display = "none"; renderTabs(); }
+  if (db) return; files = loadLocal();
+  try { cur = localStorage.getItem(LSCUR) || null; } catch (e) {}
+  if (!files.length && !/^#fil=/.test(location.hash)) addLocal("anteckning.txt", ""); else showLocal();
+  setSync("Sparas på enheten"); importShared();
 }
 </script>
 </body>
